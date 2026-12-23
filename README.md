@@ -82,11 +82,21 @@ Put the firmware in the same folder as the script or give its full path. Keep th
 **"Running scripts is disabled on this system"**
 Use the full command shown in [Usage](#1-patch-the-firmware), including `-ExecutionPolicy Bypass`.
 
+## Other Scripts in This Repository
+
+These come from the upstream project. For the GP-5, use `GP-5-PatchToEnglish-v6.ps1` as described above.
+
+| Script | Device | Status |
+|---|---|---|
+| `GP-5-PatchToEnglish-v1_0_6.ps1` | GP-5 V1.0.6 | Upstream's separate version, marked untested on hardware |
+| `GP-100-PatchToEnglish-v2.ps1` | GP-100 V2.0 | Marked untested on hardware by upstream |
+| `GP-50-PatchToEnglish-v1_0_5.ps1` | GP-50 V1.0.5 | See below |
+
 ## GP-50 Users
 
-The original GP-50 script, `GP-50-PatchToEnglish-v5.ps1`, is kept here for reference. It is for **GP-50 firmware V1.0.5** only. For GP-50 documentation and updates, go to the [upstream project](https://github.com/kosmo-sys/valeton-english-patch).
+The original GP-50 script, `GP-50-PatchToEnglish-v1_0_5.ps1`, is kept here for reference. It is for **GP-50 firmware V1.0.5** only. For GP-50 documentation and updates, go to the [upstream project](https://github.com/kosmo-sys/valeton-english-patch).
 
-Do not flash GP-50 firmware to a GP-5, or the other way around.
+Never flash firmware made for one model to another.
 
 ## Contact
 
