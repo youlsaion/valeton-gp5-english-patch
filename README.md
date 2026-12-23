@@ -1,178 +1,105 @@
-# GP-50 PatchToEnglish
+# Valeton GP-5 English Patch
 
-![GP-50 Modded Interface](GP-50Modded.jpeg)
+Translates the Chinese text inside the **Valeton GP-5** guitar processor firmware into English.
 
-Translates the Valeton GP-50 guitar processor firmware from Chinese to English.
+![GP-5 running the patched firmware](GP-5Modded.jpg)
 
-## What This Tool Does
+> **This project targets the GP-5, not the GP-50.**
+> It is a fork of [kosmo-sys/valeton-english-patch](https://github.com/kosmo-sys/valeton-english-patch), which was originally written for the GP-50. If you own a GP-50, see [GP-50 users](#gp-50-users).
 
-This script replaces Chinese text strings in the GP-50 firmware with English translations while preserving the original byte structure and boundaries. It performs surgical string replacement in the firmware's string table section.
+## Overview
+
+`GP-5-PatchToEnglish-v6.ps1` is a PowerShell script that finds the Chinese strings in a GP-5 firmware file and replaces them with English. Each translation is written within the space of the original string, so nothing else in the firmware moves. Your original file is left unchanged, and the result is saved as a new file.
+
+| | |
+|---|---|
+| Device | Valeton GP-5 |
+| Firmware version | V1.0.6 |
+| Script | `GP-5-PatchToEnglish-v6.ps1` |
+| String region | `0x162348` to `0x1624AC` |
+
+## Before You Start
+
+- Modifying firmware can **permanently damage (brick) your device** and may void its warranty. You do this at your own risk.
+- This repository does not include any firmware. You must get the original file from Valeton.
+- Installing another official firmware update will remove the translation. This script only supports V1.0.6, so a newer version may need an updated script.
 
 ## Requirements
 
-- **Original GP-50 Firmware V1.0.5** (must be obtained legally)
-- Windows PowerShell 5.1+ or PowerShell Core 7+
-- A computer to run the patching script
-
-### Where to Get the Original Firmware
-
-Download the original V1.0.5 firmware from Valeton's official website:
-https://www.valeton.net/pages/download
-
-Or search for "Valeton GP-50 firmware download" on your preferred search engine.
-
-## Disclaimer - IMPORTANT
-
-**By using this software, you agree to the following terms:**
-
-1. **Right to Repair**: This tool is intended to support the right to repair and firmware modification for educational purposes.
-
-2. **No Firmware Distribution**: We do not distribute the firmware itself. You must obtain the original firmware legally from Valeton.
-
-3. **Warranty Void**: Flashing a custom-modified firmware will void your device's warranty. Proceed at your own risk.
-
-4. **No Liability**: The authors and contributors of this project are NOT responsible or liable for:
-   - Any damage to your device
-   - Bricked firmware
-   - Loss of functionality
-   - Any other issues arising from the use of this tool
-
-5. **Use at Your Own Risk**: Modifying firmware can permanently damage your device. You accept all risks associated with this process.
-
-6. **License**: This script is licensed under the [GNU General Public License v3 (GPLv3)](LICENSE).
-
-7. **Firmware Updates Will Overwrite Translation**: If you update your GP-50 firmware in the future (e.g., to a newer version from Valeton), the English translation will be lost. You will need to re-patch the new firmware using this tool if you want to restore English text.
-
-## Installation
-
-1. Download the original GP-50 V1.0.5 firmware from Valeton's website
-2. Copy the firmware file to the same folder as this script
-3. Run the patcher script
+- The original **GP-5 firmware V1.0.6** (`.bin`), from the [Valeton download page](https://www.valeton.net/pages/download)
+- Windows PowerShell 5.1+ or PowerShell 7+
 
 ## Usage
 
-### Basic Usage
+### 1. Patch the firmware
 
-```powershell
-.\GP-50-PatchToEnglish-v5.ps1 -input "GP-50 Firmware V1.0.5.bin"
-```
-
-### Options
-
-| Option | Description |
-|--------|-------------|
-| `-input <file>` | Path to your original firmware file (required) |
-| `-output <file>` | Output firmware file (default: auto-generated) |
-| `-r <start> <end>` | Custom hex region to patch (default: 0x165840 0x166000) |
-| `--force-patch` | Skip version validation (use with caution!) |
-| `--help` | Show brief help |
-| `--man` | Show detailed manual |
-
-### Examples
-
-```powershell
-# Basic patching
-.\GP-50-PatchToEnglish-v5.ps1 -input "GP-50 Firmware V1.0.5.bin"
-
-# With output file
-.\GP-50-PatchToEnglish-v5.ps1 -input firm.bin -output patchfirm.bin
-
-# Force patch (skip version check)
-.\GP-50-PatchToEnglish-v5.ps1 -input "firmware.bin" --force-patch
-
-# Custom region
-.\GP-50-PatchToEnglish-v5.ps1 -input "firmware.bin" -r 0x165840 0x166000
-
-# Show help
-.\GP-50-PatchToEnglish-v5.ps1 --help
-```
-
-## Output
-
-- Patched firmware file with name: `<original>-PatchedToEnglish-v5.bin`
-
-## How It Works
-
-1. **Version Check**: Validates firmware is V1.0.5 by checking for "V105" at offset 0x90
-2. **String Scanning**: Locates all UTF-8 encoded Chinese strings in the specified region
-3. **Dynamic Replacement**: Replaces each Chinese string with English while:
-   - Using dynamic length calculation (based on next string position)
-   - Preserving null-byte padding
-   - Maintaining original byte boundaries
-4. **Output**: Saves patched firmware with descriptive filename
-
-## Troubleshooting
-
-### "This firmware is not V1.0.5"
-
-Your firmware version doesn't match V1.0.5. Use `--force-patch` at your own risk, or obtain the correct version.
-
-### File Not Found
-
-Make sure the firmware file is in the same directory as the script, or provide full path.
-
-### Script Execution Policy
-
-If you get execution policy errors, run:
-```powershell
-Set-ExecutionPolicy -RemoteSigned -Scope CurrentUser
-```
-
-Or run with bypass:
-```powershell
-powershell -ExecutionPolicy Bypass -File "GP-50-PatchToEnglish-v5.ps1" -input "firmware.bin"
-```
-
-## Support
-
-This is an open-source project. For issues and updates, visit the project repository.
-
-## What is a computer?
-
-If you're not familiar with command-line tools:
-
-1. Place your firmware file (e.g., `GP-50 Firmware V1.0.5.bin`) in the same folder as this script
-2. Right-click the folder and select "Open Windows PowerShell"
-3. Type: `.\GP-50-PatchToEnglish-v5.ps1 -input "GP-50 Firmware V1.0.5.bin"`
-4. Press Enter
-5. Look in the folder for your patched file
-
----
-
-## How to Flash the Patched Firmware
-
-For detailed instructions on how to flash firmware to your GP-50 using Valeton's official software, please refer to this official Valeton tutorial:
-
-**[Valeton GP-200 Series Firmware Update Tutorial](https://www.youtube.com/watch?v=BXEqpVEbuQk)**
-
-The process is identical for the GP-50:
-1. Download the latest Valeton GP-50 software from https://www.valeton.net/pages/download
-2. Connect your GP-50 via USB
-3. Open the Valeton software and follow the firmware update wizard
-4. Select the patched firmware file when prompted
-
-### Quick Summary
-- Connect GP-50 via USB and power it on
-- Open Valeton software on your computer
-- Go to the firmware update section
-- Select the patched firmware file
-- Wait for the update to complete
-
----
-
-**Remember: Modifying firmware can damage your device. You assume all responsibility for any damage or issues.**
-
----
-
-## GP-5 Support
-![GP-5 Modded Interface](GP-5Modded.jpg)
-A script has also been added for the GP-5 device. The GP-5 script is completely identical to the GP-50 script, except that the string region is located at **0x162348 0x1624AC** instead.
-
-### GP-5 Script Usage
+1. Download this repository and put the firmware file in the same folder as the script.
+2. Open PowerShell in that folder.
+3. Run the following, changing the file name to match yours:
 
 ```powershell
 powershell -ExecutionPolicy Bypass -File ".\GP-5-PatchToEnglish-v6.ps1" -input "GP-5 Firmware V1.0.6.bin"
 ```
 
+The patched file is saved next to the original as `GP-5 Firmware V1.0.6-PatchedToEnglish-v5.bin`. The `v5` in the output name is expected.
 
+### 2. Flash the patched firmware
 
+1. Install the GP-5 software from the [Valeton download page](https://www.valeton.net/pages/download).
+2. Connect the GP-5 to your computer via USB and power it on.
+3. Open the software and go to the firmware update section.
+4. Select the **patched** `.bin` file.
+5. Wait for the update to finish. Do not disconnect the device while it is running.
+
+Valeton's [GP-200 series update tutorial](https://www.youtube.com/watch?v=BXEqpVEbuQk) shows a similar process.
+
+## Options
+
+| Option | Description |
+|---|---|
+| `-input <file>` | Original firmware file (required) |
+| `-output <file>` | Output file (default: `<input>-PatchedToEnglish-v5.bin`) |
+| `-r <start> <end>` | Hex region to patch (default: `0x162348 0x1624AC`) |
+| `--force-patch` | Skip the firmware version check (risky) |
+| `--help` | Show brief help |
+| `--man` | Show the detailed manual |
+
+## How It Works
+
+1. Checks for the version string `V106` at offset `0x90`.
+2. Scans the string region for null-terminated UTF-8 strings.
+3. Replaces each Chinese string that has a known translation and fills the leftover space with null bytes. Translations that do not fit are skipped and reported.
+4. Writes the result to a new file.
+
+## Troubleshooting
+
+**"This firmware is not V1.0.6"**
+The file is for a different version or device. Download the GP-5 V1.0.6 firmware. `--force-patch` skips this check, but string locations can differ between versions, so it may produce broken firmware.
+
+**"File not found"**
+Put the firmware in the same folder as the script or give its full path. Keep the quotes if the name contains spaces.
+
+**"Running scripts is disabled on this system"**
+Use the full command shown in [Usage](#1-patch-the-firmware), including `-ExecutionPolicy Bypass`.
+
+## GP-50 Users
+
+The original GP-50 script, `GP-50-PatchToEnglish-v5.ps1`, is kept here for reference. It is for **GP-50 firmware V1.0.5** only. For GP-50 documentation and updates, go to the [upstream project](https://github.com/kosmo-sys/valeton-english-patch).
+
+Do not flash GP-50 firmware to a GP-5, or the other way around.
+
+## Contact
+
+**Nate Park** (GP-5 version): [youlsa@gmail.com](mailto:youlsa@gmail.com)
+
+Bug reports and translation fixes are welcome by email or as a [pull request](https://github.com/youlsaion/valeton-gp5-english-patch/pulls).
+
+## Credits
+
+Based on the GP-50 patch by [kosmo-sys](https://github.com/kosmo-sys).
+
+## License and Disclaimer
+
+Licensed under the [GNU General Public License v3](LICENSE.md).
+
+This is an unofficial project, not affiliated with or endorsed by Valeton. It is provided for educational and right-to-repair purposes, without warranty. The authors and contributors are not liable for any damage, bricked devices, or loss of functionality resulting from its use.
